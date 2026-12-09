@@ -187,10 +187,12 @@ figure.media{margin:0 0 16px}
 .skw{opacity:0;animation:show 1ms linear 150ms forwards}
 .sk{background:#E3E3E8;border-radius:8px;height:20px;animation:pulse 1.2s ease-in-out infinite alternate}
 .skrow{padding:16px;border-bottom:1px solid var(--hair);display:grid;gap:8px}
-.car{position:relative;margin-bottom:16px}
+.car{position:relative;margin:0 auto 16px;width:100%;max-width:min(560px,calc((100vh - 220px)*var(--ar,.8)))}
 .car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border:1px solid var(--hair);border-radius:var(--r);background:var(--canvas)}
 .car-track::-webkit-scrollbar{display:none}
-.car-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;min-height:240px}
+.car-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;aspect-ratio:var(--ar,.8)}
+.car-slide .imgbtn{width:100%;height:100%;max-width:none}
+.car-slide .imgbtn img{width:100%;height:100%;max-height:none;object-fit:contain}
 .car-slide .imgbtn{border:0;border-radius:0;background:none}
 .car-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--hair);background:rgba(255,255,255,.94);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text);z-index:2;padding:0}
 .car-nav:hover{background:#fff}
@@ -1094,6 +1096,7 @@ function carousel(files,marks,key){
   var n=files.length;
   var wrap=h('div',{class:'car',role:'group','aria-roledescription':'carousel','aria-label':'Gambar lampiran, '+n+' gambar'});
   var track=h('div',{class:'car-track',tabindex:n>1?'0':false,'aria-label':n>1?'Geser kiri atau kanan untuk melihat gambar lain':false});
+  (function(){var im=new Image();im.onload=function(){if(im.naturalWidth&&im.naturalHeight)wrap.style.setProperty('--ar',(im.naturalWidth/im.naturalHeight).toFixed(4));};urlFor(files[0].pv||files[0].id).then(function(u){im.src=u;}).catch(function(){});})();
   files.forEach(function(f,i){track.append(h('div',{class:'car-slide',role:'group','aria-roledescription':'slide','aria-label':(i+1)+' dari '+n},imgBtn(f,marks[f.id])));});
   wrap.append(track);
   if(n<2)return wrap;
